@@ -59,5 +59,6 @@ class UnionFind:
                
         
         self.parents[right_root] = left_root
+        self.sizes[left_root]+= self.sizes[right_root]
             
 
