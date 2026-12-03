@@ -1,6 +1,6 @@
 import unittest
 
-from app.services.similarity import jaccard, text_units
+from app.services.similarity import jaccard, text_units, find_groups
 
 
 class SimilarityTests(unittest.TestCase):
@@ -24,3 +24,22 @@ class SimilarityTests(unittest.TestCase):
         expected=1/3
 
         self.assertAlmostEqual(jaccard(left, right), expected)
+        
+        
+        
+    def test_chain_forms_one_group(self):
+        
+        texts = [(7, "bcde"), (5, "abcd"), (3, "abcde"), (2, "wxyz")]
+
+        self.assertEqual(find_groups(texts, 0.6), [[3, 5, 7]])
+        self.assertEqual(find_groups(texts, 0.7), [])
+
+    def test_score_equal_to_threshold_is_included(self):
+        
+        texts = [(1, "abc"), (2, "abcd")]
+
+        self.assertEqual(find_groups(texts, 0.5), [[1, 2]])
+
+    def test_empty_input_has_no_groups(self):
+        
+        self.assertEqual(find_groups([], 0.6), [])        

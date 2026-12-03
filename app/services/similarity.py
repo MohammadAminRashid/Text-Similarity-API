@@ -1,7 +1,7 @@
 from unicodedata import normalize
-
 from app import config
-
+from itertools import combinations
+from collections import defaultdict
 
 def text_units(text):
     
@@ -62,3 +62,31 @@ class UnionFind:
         self.sizes[left_root]+= self.sizes[right_root]
             
 
+
+def find_groups(texts: list[tuple[int, str]], threshold: float) -> list[list[int]]:
+    
+    ordered_texts = sorted(texts)
+    units = [text_units(text) for _, text in ordered_texts]
+    
+    connections = UnionFind(len(units))
+
+    for l, r in combinations(range(len(units)), 2):
+        
+        similarity=jaccard(units[l], units[r])
+        
+        if  similarity >= threshold:
+            connections.union(l, r)
+
+    groups = {}
+
+    for index, record in enumerate(ordered_texts):
+        
+        post_id = record[0]
+        root = connections.find(index)
+
+        if root not in groups:
+            groups[root] = []
+
+        groups[root].append(post_id)
+
+    return [members for members in groups.values() if len(members) >= config.MIN_GROUP_SIZE]
