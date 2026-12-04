@@ -3,7 +3,7 @@ UNICODE_FORM = "NFC"
 PERSIAN_LETTERS = str.maketrans({"ي": "ی", "ك": "ک"})
 
 MIN_GROUP_SIZE = 2
-
+###########################################
 DB_URL_ENV = "DATABASE_URL"
 DB_TIMEOUT = 5
 
@@ -29,4 +29,28 @@ FIND_POST_BY_KEY = """
 INSERT_POST = """
     INSERT INTO posts (platform, external_id, text, created_at)
     VALUES (%s, %s, %s, %s)
+"""
+
+##########################################
+
+APP_TITLE = "Text Similarity API"
+DEFAULT_PAGE_SIZE = 50
+MAX_PAGE_SIZE = 200
+MAX_POST_ID = 2**63 - 1
+
+GET_POST = """
+    SELECT id, platform, external_id, text, created_at
+    FROM posts
+    WHERE id = %s
+"""
+
+LIST_POSTS = """
+    SELECT id, platform, external_id, text, created_at
+    FROM posts
+    WHERE id > %(after_id)s
+      AND (%(platform)s::text IS NULL OR platform = %(platform)s)
+      AND (%(since)s::timestamptz IS NULL OR created_at >= %(since)s)
+      AND (%(until)s::timestamptz IS NULL OR created_at < %(until)s)
+    ORDER BY id
+    LIMIT %(limit)s
 """

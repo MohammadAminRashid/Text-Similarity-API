@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from app.db import posts
-from app.db.connection import transaction
+from app.db.connection import connect, transaction
 
 
 @dataclass(frozen=True)
@@ -48,3 +48,26 @@ def save_batch(dsn: str, records: list[PostInput]) -> BatchResult:
                 raise PostConflict(r)
 
     return BatchResult(inserted=inserted, duplicates=len(records) - inserted)
+
+
+
+def get_post(dsn: str, post_id: int) -> dict | None:
+    
+    with connect(dsn) as conn:
+        return posts.get(conn, post_id)
+
+
+
+def list_posts(dsn: str, after_id: int, limit: int, platform: str|None, since: datetime|None, until: datetime|None) -> tuple[list[dict], int|None]:
+    
+    with connect(dsn) as conn:
+        rows = posts.list_page(conn, after_id, limit + 1, platform, since, until)
+
+    items = rows[:limit]
+    
+    if len(rows) > limit:
+       next_after_id = items[-1]["id"]
+    else:
+       next_after_id = None
+       
+    return items, next_after_id
