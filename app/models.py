@@ -92,3 +92,36 @@ class PostResponse(BaseModel):
 class PostPage(BaseModel):
     items: list[PostResponse]
     next_after_id: int | None
+    
+############    
+        
+class AnalysisInput(BaseModel):
+    threshold: float = Field(strict=True, ge=config.MIN_THRESHOLD, le=config.MAX_THRESHOLD, allow_inf_nan=False)
+
+
+class AnalysisCreated(BaseModel):
+    id: int
+    status: str
+
+
+class AnalysisSummary(AnalysisCreated):
+    threshold: float
+    started_at: datetime
+    finished_at: datetime | None = None
+
+
+class AnalysisGroup(BaseModel):
+    id: int
+    member_ids: list[int]
+
+
+class AnalysisDetails(AnalysisSummary):
+    input_count: int | None = None
+    unmatched_count: int | None = None
+    groups: list[AnalysisGroup] | None = None
+    error: str | None = None
+
+
+class AnalysisPage(BaseModel):
+    items: list[AnalysisSummary]
+    next_after_id: int | None    

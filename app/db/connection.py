@@ -23,5 +23,9 @@ def transaction(dsn: str) -> Iterator[psycopg.Connection]:
 
 
 def initialize(dsn: str) -> None:
+    
     with transaction(dsn) as conn:
+        
         conn.execute(config.CREATE_POSTS)
+        conn.execute(config.CREATE_ANALYSIS_TABLES, prepare=False) 
+        
