@@ -1,0 +1,19 @@
+{
+  "records": [
+    {"platform": "telegram", "external_id": "en-a", "text": "rain in tehran", "created_at": "2026-12-04T10:30:00Z"},
+    {"platform": "news", "external_id": "en-b", "text": "heavy rain in tehran", "created_at": "2026-12-04T10:31:00Z"},
+    {"platform": "telegram", "external_id": "en-c", "text": "heavy rain in", "created_at": "2026-12-04T10:32:00Z"},
+
+    {"platform": "telegram", "external_id": "fa-a", "text": "كتاب جديد منتشر شد", "created_at": "2026-12-04T10:33:00Z"},
+    {"platform": "news", "external_id": "fa-b", "text": "کتاب جدید منتشر شد", "created_at": "2026-12-04T10:34:00Z"},
+    {"platform": "telegram", "external_id": "fa-c", "text": "کتاب جدید منتشر شد امروز", "created_at": "2026-12-04T10:35:00Z"},
+
+    {"platform": "news", "external_id": "market-a", "text": "stock market opens", "created_at": "2026-12-04T10:36:00Z"},
+    {"platform": "telegram", "external_id": "market-b", "text": "stock market opens today", "created_at": "2026-12-04T10:37:00Z"},
+
+    {"platform": "telegram", "external_id": "fa-solo-1", "text": "قیمت دلار بالا رفت", "created_at": "2026-12-04T10:38:00Z"},
+    {"platform": "news", "external_id": "fa-solo-2", "text": "مترو تعطیل است", "created_at": "2026-12-04T10:39:00Z"},
+    {"platform": "news", "external_id": "en-solo-1", "text": "new book released", "created_at": "2026-12-04T10:40:00Z"},
+    {"platform": "telegram", "external_id": "en-solo-2", "text": "flight cancelled", "created_at": "2026-12-04T10:41:00Z"}
+  ]
+}

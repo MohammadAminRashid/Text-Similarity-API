@@ -18,6 +18,7 @@ def create_analysis(body: AnalysisInput, request: Request) -> AnalysisCreated:
     try:
         
         analysis_id = analysis.run_analysis(request.app.state.dsn, body.threshold)
+        
     except analysis.AnalysisFailed as error:
         
         detail = {"analysis_id": error.analysis_id, "message": config.ANALYSIS_FAILURE_MESSAGE}
@@ -30,6 +31,7 @@ def create_analysis(body: AnalysisInput, request: Request) -> AnalysisCreated:
 def list_analyses(request: Request, after_id: AfterId = 0, limit: PageLimit = config.DEFAULT_PAGE_SIZE) -> AnalysisPage:
     
     items, next_after_id = analysis.list_analyses(request.app.state.dsn, after_id, limit)
+    
     return AnalysisPage(items=items, next_after_id=next_after_id)
 
 

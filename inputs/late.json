@@ -1,0 +1,6 @@
+{
+  "records": [
+    {"platform": "news", "external_id": "en-late", "text": "heavy rain in tehran", "created_at": "2026-12-03T10:00:00Z"},
+    {"platform": "news", "external_id": "fa-late", "text": "کتاب جدید منتشر شد", "created_at": "2026-12-03T10:01:00Z"}
+  ]
+}

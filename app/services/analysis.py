@@ -26,6 +26,7 @@ def run_analysis(dsn: str, threshold: float) -> int:
 
         groups = find_groups(texts, threshold)
         save_result(dsn, analysis_id, groups, len(texts))
+        
     except Exception as error:
         logger.exception("Analysis %s failed", analysis_id)
         mark_failed(dsn, analysis_id)
@@ -35,6 +36,7 @@ def run_analysis(dsn: str, threshold: float) -> int:
 
 
 def save_result(dsn: str, analysis_id: int, groups: list[list[int]], input_count: int) -> None:
+    
     matched_count = sum(len(group) for group in groups)
     unmatched_count = input_count - matched_count
 
