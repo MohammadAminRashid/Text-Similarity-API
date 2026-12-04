@@ -35,13 +35,13 @@ Base URL: `http://127.0.0.1:8000`. Use **Try it out** in Swagger UI to send the 
 | Method and path | Example | Success |
 | --- | --- | --- |
 | `POST /posts/batch` | Send a JSON object with a `records` array. | `200 OK` with `inserted` and `duplicates`. |
-| `GET /posts` | `/posts?platform=telegram&limit=1` | `200 OK` with a page of posts. |
+| `GET /posts` | `/posts?platform=telegram&from=2026-12-04T10:30:00Z` | `200 OK` with a filtered page of posts. |
 | `GET /posts/{post_id}` | `/posts/1` | `200 OK` with one post. |
 | `POST /analyses` | Send `{"threshold": 0.6}`. | `201 Created` with the run ID and status. |
 | `GET /analyses` | `/analyses?limit=5` | `200 OK` with a page of run summaries. |
 | `GET /analyses/{analysis_id}` | `/analyses/1` | `200 OK` with the saved status and result. |
 
-### Ingest and read posts
+### Ingest posts
 
 Send this JSON to `POST /posts/batch`:
 
@@ -60,7 +60,27 @@ Send this JSON to `POST /posts/batch`:
 | Resend the same batch. | `{"inserted": 0, "duplicates": 2}` |
 | Resend an existing `platform` and `external_id` with changed text or publication time. | `409 Conflict`. The entire batch is rolled back. |
 
-Use `GET /posts?platform=telegram&limit=1` to get the first matching post and the next cursor. For example:
+### Filter and paginate posts
+
+`GET /posts` accepts optional query parameters. When combined, a post must match all supplied filters. Date filters apply to the post's publication time (`created_at`).
+
+| Parameter | Meaning | Example |
+| --- | --- | --- |
+| `platform` | Match one source. | `GET /posts?platform=telegram` |
+| `from` | Include posts published at or after this time. | `GET /posts?from=2026-12-04T10:30:00Z` |
+| `to` | Include posts published before this time. | `GET /posts?to=2026-12-04T11:00:00Z` |
+| `limit` | Set the page size. Default: 50. Range: 1 to 200. | `GET /posts?limit=1` |
+| `after_id` | Return posts with IDs greater than this cursor. | `GET /posts?after_id=1` |
+
+Use timestamps with a timezone. A `from` value later than `to` returns `422`.
+
+For Telegram posts published in this window, request one result per page:
+
+```http
+GET /posts?platform=telegram&from=2026-12-04T10:30:00Z&to=2026-12-04T11:00:00Z&limit=1
+```
+
+Example response:
 
 ```json
 {
@@ -71,7 +91,7 @@ Use `GET /posts?platform=telegram&limit=1` to get the first matching post and th
 }
 ```
 
-`GET /posts/1` returns the post object itself. To fetch the next page, send `GET /posts?platform=telegram&limit=1&after_id=1`. Both list endpoints use `next_after_id: null` for the last page. For a publication window, add `from=2026-12-04T10:30:00Z&to=2026-12-04T11:00:00Z`. The lower bound is inclusive and the upper bound is exclusive.
+To fetch the next page, keep the same filters and append `&after_id=1`. Both list endpoints use `next_after_id: null` for the last page. `GET /posts/1` returns the post object itself.
 
 ### Run and read analyses
 
